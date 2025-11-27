@@ -2,7 +2,7 @@
   "name": "exam-shuffler-helper",
   "displayName": "Exam Shuffler Helper",
   "description": "LaTeX exam template helper with special markup support for exam shuffling and randomization",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "icon": "icon.png",
   "publisher": "kfupm-mshahrani",
   "author": {
