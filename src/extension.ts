@@ -212,21 +212,29 @@ function validateFixedOptionsLetters(document: vscode.TextDocument): vscode.Diag
             continue;
         }
         
-        // Find all options after the question end until the next \item (which starts a new question)
-        // or until we find \end{enumerate} or \end{questions}
+        // Find all options after the question end
+        // We need to find where this question's options end
         const searchStart = questionEnd + 5; // After %{/q}
         const remainingText = text.substring(searchStart);
         
-        // Find the end of this question's options section
-        // Look for the next \item that's at the start of a line (new question)
-        // or \end{enumerate} or \end{questions}
-        const endPatterns = [
-            remainingText.search(/^\s*\\item/m),  // New \item at start of line
-            remainingText.search(/\\end\{enumerate\}/),
-            remainingText.search(/\\end\{questions\}/)
-        ].filter(idx => idx !== -1);
+        // Strategy: Count all %{#o} tags until we hit:
+        // 1. Another %{#fixed-options:X} tag (next question with fixed options)
+        // 2. A line starting with \item followed by %{#q} (next regular question)
+        // 3. A line starting with \item followed by %{#fixed} (next fixed question)
+        // 4. End of document
         
-        const searchEnd = endPatterns.length > 0 ? Math.min(...endPatterns) : remainingText.length;
+        // Find the next question marker
+        const nextFixedOptions = remainingText.search(/%\{#fixed-options:[A-Z]\}/);
+        const nextFixed = remainingText.search(/%\{#fixed\}/);
+        
+        // Find next \item that's followed by a question tag
+        // Look for \item followed by either %{#fixed-options, %{#fixed}, or %{#q}
+        const nextQuestion = remainingText.search(/\\item[^\n]*(?:%\{#fixed-options:[A-Z]\}|%\{#fixed\}|%\{#q\})/);
+        
+        // Get the minimum position (earliest next question)
+        const endPositions = [nextFixedOptions, nextFixed, nextQuestion].filter(idx => idx !== -1);
+        const searchEnd = endPositions.length > 0 ? Math.min(...endPositions) : remainingText.length;
+        
         const optionsText = remainingText.substring(0, searchEnd);
         
         // Count options
