@@ -1,0 +1,119 @@
+{
+  "scopeName": "text.tex.latex.exam",
+  "name": "LaTeX Exam Markup",
+  "patterns": [
+    {
+      "include": "#exam-setting-block"
+    },
+    {
+      "include": "#exam-question-block"
+    },
+    {
+      "include": "#exam-option-block"
+    },
+    {
+      "include": "#exam-fixed-tag"
+    },
+    {
+      "include": "#exam-fixed-options-tag"
+    },
+    {
+      "include": "#exam-separate-page-tag"
+    }
+  ],
+  "repository": {
+    "exam-setting-block": {
+      "begin": "(%\\{#setting\\})",
+      "end": "(%\\{/setting\\})",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.control.exam.setting.begin"
+        }
+      },
+      "endCaptures": {
+        "1": {
+          "name": "keyword.control.exam.setting.end"
+        }
+      },
+      "patterns": [
+        {
+          "match": "^\\s*(%)(university|department|term|coursecode|examname|examdate|timeallowed|numberofvestions|groups|examtype|code_name|code_numbering|includeCoverPage|paper_size|seed)(=)(.*)$",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.comment.exam"
+            },
+            "2": {
+              "name": "variable.parameter.exam.setting"
+            },
+            "3": {
+              "name": "keyword.operator.assignment.exam"
+            },
+            "4": {
+              "name": "string.unquoted.exam.setting.value"
+            }
+          }
+        }
+      ]
+    },
+    "exam-question-block": {
+      "begin": "(%\\{#q\\})",
+      "end": "(%\\{/q\\})",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.control.exam.question.begin"
+        }
+      },
+      "endCaptures": {
+        "1": {
+          "name": "keyword.control.exam.question.end"
+        }
+      },
+      "patterns": [
+        {
+          "include": "text.tex.latex"
+        }
+      ]
+    },
+    "exam-option-block": {
+      "begin": "(%\\{#o\\})",
+      "end": "(%\\{/o\\})",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.control.exam.option.begin"
+        }
+      },
+      "endCaptures": {
+        "1": {
+          "name": "keyword.control.exam.option.end"
+        }
+      },
+      "patterns": [
+        {
+          "include": "text.tex.latex"
+        }
+      ]
+    },
+    "exam-fixed-tag": {
+      "match": "(%\\{#fixed\\})",
+      "name": "keyword.control.exam.fixed"
+    },
+    "exam-fixed-options-tag": {
+      "match": "(%\\{#fixed-options:)([A-Z])(\\})",
+      "captures": {
+        "1": {
+          "name": "keyword.control.exam.fixed-options"
+        },
+        "2": {
+          "name": "constant.character.exam.answer-letter"
+        },
+        "3": {
+          "name": "keyword.control.exam.fixed-options"
+        }
+      }
+    },
+    "exam-separate-page-tag": {
+      "match": "(%\\{#separate-page\\})",
+      "name": "keyword.control.exam.separate-page"
+    }
+  }
+}

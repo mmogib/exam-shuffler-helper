@@ -1,0 +1,100 @@
+{
+  "name": "exam-shuffler-helper",
+  "displayName": "Exam Shuffler Helper",
+  "description": "LaTeX exam template helper with special markup support for exam shuffling and randomization",
+  "version": "0.1.0",
+  "publisher": "kfupm-mshahrani",
+  "author": {
+    "name": "Mohammed Alshahrani",
+    "email": "mshahrani@kfupm.edu.sa"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mmogib/exam-shuffler-helper"
+  },
+  "bugs": {
+    "url": "https://github.com/mmogib/exam-shuffler-helper/issues"
+  },
+  "homepage": "https://github.com/mmogib/exam-shuffler-helper#readme",
+  "keywords": [
+    "latex",
+    "exam",
+    "test",
+    "quiz",
+    "shuffler",
+    "randomization",
+    "education",
+    "teaching",
+    "assessment"
+  ],
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Snippets",
+    "Linters"
+  ],
+  "activationEvents": [
+    "onLanguage:latex"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "latex",
+        "extensions": [
+          ".tex"
+        ]
+      }
+    ],
+    "grammars": [
+      {
+        "language": "latex",
+        "scopeName": "text.tex.latex.exam",
+        "path": "./syntaxes/exam-markup.tmLanguage.json",
+        "injectTo": [
+          "text.tex.latex"
+        ]
+      }
+    ],
+    "snippets": [
+      {
+        "language": "latex",
+        "path": "./snippets/exam-snippets.json"
+      }
+    ],
+    "configuration": {
+      "title": "Exam Shuffler Helper",
+      "properties": {
+        "examShuffler.validateTags": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable validation for opening and closing tags"
+        },
+        "examShuffler.validateFixedOptions": {
+          "type": "boolean",
+          "default": true,
+          "description": "Validate that fixed-options letter matches actual options"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src --ext ts",
+    "test": "node ./out/test/runTest.js"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.80.0",
+    "@types/node": "^18.x",
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "@typescript-eslint/parser": "^6.0.0",
+    "eslint": "^8.40.0",
+    "typescript": "^5.1.3"
+  }
+}
