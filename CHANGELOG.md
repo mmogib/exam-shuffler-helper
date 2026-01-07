@@ -2,6 +2,33 @@
 
 All notable changes to the "Exam Shuffler Helper" extension will be documented in this file.
 
+## [0.2.0] - 2026-01-07
+
+### Added
+- Tag auto-completion: Type `%{#` to see dropdown with all available tags
+  - Block tags (`setting`, `q`, `o`, etc.) automatically include closing tags
+  - Special tags (`fixed`, `fixed-options:A`, `separate-page`) with descriptions
+  - Each completion shows helpful documentation and examples
+- Hover documentation: Hover over any tag to see detailed information
+  - Shows tag purpose, usage examples, and important warnings
+  - Explains differences between `fixed` and `fixed-options`
+  - Shows which closing tag matches which opening tag
+- Status bar statistics: Real-time question and option count
+  - Displays count in bottom status bar (e.g., "📝 10 questions | ☑ 45 options")
+  - Updates automatically as you type
+  - Hides when not working with LaTeX files
+- Enhanced validation: Detect conflicting tags and empty content
+  - Error for conflicting `%{#fixed}` and `%{#fixed-options}` on same question
+  - Warning for empty questions and options
+  - Info messages for empty instructions/preamble blocks
+  - Related information links show both conflicting tag locations
+
+### Improved
+- Enhanced developer experience with inline documentation
+- Better discoverability of available tags and their usage
+- At-a-glance progress tracking while creating exams
+- Comprehensive validation prevents upload errors to web app
+
 ## [0.1.2] - 2024-11-27
 
 ### Fixed
@@ -55,12 +82,3 @@ All notable changes to the "Exam Shuffler Helper" extension will be documented i
 - Real-time validation as you type
 - Helpful error messages with precise locations
 - Integration with VS Code's diagnostic system
-
-## [Unreleased]
-
-### Planned Features
-- Quick fixes for common errors
-- Folding support for tag blocks
-- Outline view showing all questions
-- Jump to question navigation
-- Statistics panel (question count, option distribution)
